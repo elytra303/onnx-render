@@ -1,0 +1,20 @@
+# Gradle and generated output
+.gradle/
+build/
+
+# Minecraft development instance (worlds, logs, configs, options)
+run/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+bin/
+out/
+
+# OS
+.DS_Store
+Thumbs.db

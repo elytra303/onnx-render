@@ -1,0 +1,44 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+group = project.maven_group
+version = project.mod_version
+
+loom {
+    splitEnvironmentSourceSets()
+
+    mods {
+        'onnx-render' {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 25
+}
+
+processResources {
+    def modMetadata = [
+        version: project.version.toString(),
+        minecraft_version: project.minecraft_version,
+        loader_version: project.loader_version,
+    ]
+    inputs.properties(modMetadata)
+    filesMatching('fabric.mod.json') {
+        expand(modMetadata)
+    }
+}
